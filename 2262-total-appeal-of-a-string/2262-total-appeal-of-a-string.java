@@ -1,0 +1,19 @@
+class Solution {
+    public long appealSum(String s) {
+        int n = s.length();
+        int[] last = new int[26];
+        java.util.Arrays.fill(last, -1);
+        long ans = 0;
+        for (int i = 0; i < n; i++) {
+            int c = s.charAt(i) - 'a';
+            ans += (long) (i - last[c]) * (n - i);
+            last[c] = i;
+        }
+        return ans;
+    }
+}
+
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
